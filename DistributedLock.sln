@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.6.33815.320
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DistributedLock", "DistributedLock.csproj", "{C60CD2D0-3BE9-48CF-ADE2-8C159A9065DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DistributedLock.Tests", "DistributedLock.Tests\DistributedLock.Tests.csproj", "{6850EEF3-1D44-4656-8E58-B86BA759108B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C60CD2D0-3BE9-48CF-ADE2-8C159A9065DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C60CD2D0-3BE9-48CF-ADE2-8C159A9065DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C60CD2D0-3BE9-48CF-ADE2-8C159A9065DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C60CD2D0-3BE9-48CF-ADE2-8C159A9065DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6850EEF3-1D44-4656-8E58-B86BA759108B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6850EEF3-1D44-4656-8E58-B86BA759108B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6850EEF3-1D44-4656-8E58-B86BA759108B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6850EEF3-1D44-4656-8E58-B86BA759108B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CAE8664F-9EBA-4289-A72F-9093E55F1922}
+	EndGlobalSection
+EndGlobal

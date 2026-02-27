@@ -1,0 +1,44 @@
+# .NET 8 相关
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# DevContainer
+.devcontainer/.env
+
+# 旧的 .NET Framework 文件
+packages/
+*.config
+!.devcontainer/*.json
+
+# Visual Studio
+.vs/
+*.vsidx
+*.vspscc
+*.vssscc
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Azure Functions
+local.settings.json
+
+# Rider
+.idea/
+*.sln.iml

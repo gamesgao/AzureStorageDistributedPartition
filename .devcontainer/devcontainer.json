@@ -1,0 +1,47 @@
+{
+  "name": "C# .NET 8 Development",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-azuretools.vscode-azurestorage",
+        "ms-azuretools.vscode-azurefunctions"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "DistributedLock.sln",
+        "http.proxySupport": "override",
+        "http.useLocalProxyConfiguration": false,
+        "http.proxy": "http://192.168.50.190:1083",
+      }
+    }
+  },
+  "forwardPorts": [
+    10000,
+    10001,
+    10002
+  ],
+  "portsAttributes": {
+    "10000": {
+      "label": "Azure Storage Emulator - Blob",
+      "onAutoForward": "notify"
+    },
+    "10001": {
+      "label": "Azure Storage Emulator - Queue",
+      "onAutoForward": "notify"
+    },
+    "10002": {
+      "label": "Azure Storage Emulator - Table",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "dotnet restore",
+  "remoteUser": "vscode"
+}

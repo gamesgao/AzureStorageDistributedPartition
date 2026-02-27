@@ -1,0 +1,54 @@
+name: 测试
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v3
+    
+    - name: 设置 .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: 安装 Azurite
+      run: npm install -g azurite
+    
+    - name: 启动 Azurite
+      run: |
+        azurite --silent --location /tmp/azurite &
+        sleep 5
+    
+    - name: 还原依赖
+      run: dotnet restore
+    
+    - name: 构建
+      run: dotnet build --no-restore --configuration Release
+    
+    - name: 运行测试
+      run: dotnet test --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=test-results.trx"
+    
+    - name: 发布测试结果
+      uses: dorny/test-reporter@v1
+      if: success() || failure()
+      with:
+        name: 测试报告
+        path: '**/test-results.trx'
+        reporter: dotnet-trx
+    
+    - name: 生成代码覆盖率
+      run: dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage"
+    
+    - name: 上传覆盖率到 Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        files: '**/coverage.cobertura.xml'
+        fail_ci_if_error: false
